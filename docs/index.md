@@ -158,6 +158,29 @@ terraform destroy
 - The certificate will be removed from both the DigiCert ONE platform and the Terraform state file.
 - Always use `terraform plan` before `apply` or `destroy` to preview changes.
 
+## Importing Certificates
+
+Existing certificates can be imported into the Terraform state using the `terraform import` command. This allows you to bring resources created outside of Terraform under Terraform management.
+
+The import ID format requires the **Certificate Serial Number** and the **Profile ID** used to create it, separated by a comma. Optionally, you can include the **Common Name** to ensure the imported state matches your configuration perfectly.
+
+**Format:**
+```
+<serial_number>,<profile_id>[,<common_name>]
+```
+
+### Import Examples
+
+Import by Serial Number and Profile ID:
+```bash
+terraform import digicert_certificate.example 1234567890,profile-uuid-1234
+```
+
+Import by Serial Number, Profile ID, and Common Name (Recommended):
+```bash
+terraform import digicert_certificate.example 1234567890,profile-uuid-1234,example.com
+```
+
 ## Security Best Practices
 
 ### Protecting Terraform State Files
